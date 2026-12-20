@@ -14,7 +14,7 @@
       titleHi: 'गणेशपूजन एवं हल्दी रस्म',
       date: 'Mon, 08 Feb 2027 · 11:00 AM',
       dateHi: 'सोमवार, 08 फरवरी 2027 · प्रातः 11:00 बजे',
-      place: 'Mahaveer Bhawan, Laxmangarh, Sikar',
+      place: 'MAHAVIR BHAWAN, Laxmangarh, Rajasthan 332311',
       extras: 'Ganesh Pujan 10:30 AM · Bhakti Sangeet 4:00 PM · Mahila Sangeet 7:00 PM',
       dress: 'Wear Yellow',
       swatch: '#e6b830',
@@ -26,7 +26,7 @@
       titleHi: 'मेहंदी रस्म',
       date: 'Tue, 09 Feb 2027 · 9:30 AM',
       dateHi: 'मंगलवार, 09 फरवरी 2027 · प्रातः 09:30 बजे',
-      place: 'Mahaveer Bhawan, Laxmangarh, Sikar',
+      place: 'MAHAVIR BHAWAN, Laxmangarh, Rajasthan 332311',
       extras: 'Morning henna celebration amidst jasmine & folk melodies',
       dress: 'Wear Green',
       swatch: '#2d7a53',
@@ -50,7 +50,7 @@
       titleHi: 'भात मायरा एवं चाक पुजन',
       date: 'Wed, 10 Feb 2027 · 11:15 AM',
       dateHi: 'बुधवार, 10 फरवरी 2027 · सुबह 11:15 बजे',
-      place: 'Mahaveer Bhawan, Laxmangarh, Sikar',
+      place: 'MAHAVIR BHAWAN, Laxmangarh, Rajasthan 332311',
       extras: 'Bhaat Mayra 11:15 AM · Chaak Pujan 3:00 PM',
       dress: 'Traditional Festive',
       swatch: '#d47a32',
@@ -62,7 +62,7 @@
       titleHi: 'पाणिग्रहण संस्कार',
       date: 'Wed, 10 Feb 2027 · Dhanu Lagna',
       dateHi: 'बुधवार, 10 फरवरी 2027 · धनु लग्न (उत्तररात्री)',
-      place: 'Mahaveer Bhawan, Sarkari Aspatal Rd, Laxmangarh',
+      place: 'MAHAVIR BHAWAN, Government Hospital Road, Laxmangarh, Rajasthan 332311',
       extras: 'Sacred wedding rituals under the starlit sky',
       dress: 'Festive · Red & Gold',
       swatch: 'linear-gradient(135deg,#9e2028,#b8892f)',
@@ -86,10 +86,14 @@
 
   const VENUES = {
     wedding: {
-      name: 'Mahaveer Bhawan',
-      address: 'Sarkari Aspatal Road, Laxmangarh, Sikar (Rajasthan)',
+      name: 'MAHAVIR BHAWAN',
+      address: 'Government Hospital Road\nLaxmangarh, Rajasthan 332311',
+      fullAddress: 'Ward No. R29J+FGM, 20, Government Hospital Road, Laxmangarh, Rajasthan – 332311, India',
+      lat: 27.818712,
+      lng: 75.031297,
+      plusCode: '7JVQR29J+FGM',
       note: 'Wedding Ceremony — Baraat, Pheras, Haldi, Mehendi & Bhaat Mayra',
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mahaveer+Bhawan+Sarkari+Aspatal+Road+Laxmangarh+Sikar+Rajasthan'
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=27.818712,75.031297'
     },
     reception: {
       name: 'Chitrakoot Marriage Garden',
@@ -610,8 +614,9 @@
       'DTSTART:20270210T140000Z',
       'DTEND:20270210T220000Z',
       'SUMMARY:Dheeraj & Varsha Wedding Ceremony & Reception',
-      'LOCATION:Mahaveer Bhawan, Sarkari Aspatal Road, Laxmangarh, Sikar, Rajasthan',
-      'DESCRIPTION:Reception from 7:30 PM at Chitrakoot Marriage Garden, Laxmangarh. Pheras at Dhanu Lagna (Uttararatri) at Mahaveer Bhawan.',
+      'LOCATION:MAHAVIR BHAWAN, Ward No. R29J+FGM, 20, Government Hospital Road, Laxmangarh, Rajasthan 332311, India',
+      'GEO:27.818712;75.031297',
+      'DESCRIPTION:Reception from 7:30 PM at Chitrakoot Marriage Garden, Laxmangarh. Pheras at Dhanu Lagna (Uttararatri) at MAHAVIR BHAWAN.',
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');
@@ -817,10 +822,17 @@
         t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
       });
       venueNameEl.textContent = v.name;
-      venueAddressEl.textContent = v.address;
+      venueAddressEl.innerHTML = v.address.replace(/\n/g, '<br />');
       venueNoteEl.textContent = v.note;
       mapLink.href = v.mapUrl;
       directionsBtn.href = v.mapUrl;
+      if (v.lat && v.lng) {
+        mapLink.setAttribute('data-lat', String(v.lat));
+        mapLink.setAttribute('data-lng', String(v.lng));
+      } else {
+        mapLink.removeAttribute('data-lat');
+        mapLink.removeAttribute('data-lng');
+      }
 
       // Re-trace route line smoothly
       routeTrace.style.transition = 'none';
@@ -834,7 +846,7 @@
 
   document.getElementById('copy-address-btn').addEventListener('click', () => {
     const v = VENUES[activeVenueKey];
-    const text = `${v.name}, ${v.address}`;
+    const text = `${v.name}, ${v.fullAddress || v.address.replace(/\n/g, ', ')}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast('Address copied to clipboard!'));
     } else {
