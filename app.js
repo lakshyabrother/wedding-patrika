@@ -87,13 +87,13 @@
   const VENUES = {
     wedding: {
       name: 'MAHAVIR BHAWAN',
-      address: 'Government Hospital Road\nLaxmangarh, Rajasthan 332311',
-      fullAddress: 'Ward No. R29J+FGM, 20, Government Hospital Road, Laxmangarh, Rajasthan – 332311, India',
+      address: 'Ward no, R29J+FGM, 20, Government Hospital Rd\nLaxmangarh, Rajasthan 332311',
+      fullAddress: 'MAHAVIR BHAWAN, Ward no, R29J+FGM, 20, Government Hospital Rd, Laxmangarh, Rajasthan 332311',
       lat: 27.818712,
       lng: 75.031297,
       plusCode: '7JVQR29J+FGM',
       note: 'Wedding Ceremony — Baraat, Pheras, Haldi, Mehendi & Bhaat Mayra',
-      mapUrl: 'https://www.google.com/maps/dir/?api=1&destination=27.818712,75.031297&travelmode=driving'
+      mapUrl: 'https://www.google.com/maps/dir/?api=1&destination=MAHAVIR+BHAWAN%2C+Ward+no%2C+R29J%2BFGM%2C+20%2C+Government+Hospital+Rd%2C+Laxmangarh%2C+Rajasthan+332311&travelmode=driving'
     },
     reception: {
       name: 'Chitrakoot Marriage Garden',
@@ -614,7 +614,7 @@
       'DTSTART:20270210T140000Z',
       'DTEND:20270210T220000Z',
       'SUMMARY:Dheeraj & Varsha Wedding Ceremony & Reception',
-      'LOCATION:MAHAVIR BHAWAN, Ward No. R29J+FGM, 20, Government Hospital Road, Laxmangarh, Rajasthan 332311, India',
+      'LOCATION:MAHAVIR BHAWAN, Ward no, R29J+FGM, 20, Government Hospital Rd, Laxmangarh, Rajasthan 332311',
       'GEO:27.818712;75.031297',
       'DESCRIPTION:Reception from 7:30 PM at Chitrakoot Marriage Garden, Laxmangarh. Pheras at Dhanu Lagna (Uttararatri) at MAHAVIR BHAWAN.',
       'END:VEVENT',
@@ -846,7 +846,7 @@
 
   document.getElementById('copy-address-btn').addEventListener('click', () => {
     const v = VENUES[activeVenueKey];
-    const text = `${v.name}, ${v.fullAddress || v.address.replace(/\n/g, ', ')}`;
+    const text = v.fullAddress || `${v.name}, ${v.address.replace(/\n/g, ', ')}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast('Address copied to clipboard!'));
     } else {
