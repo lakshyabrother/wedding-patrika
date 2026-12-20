@@ -93,13 +93,13 @@
       lng: 75.031297,
       plusCode: '7JVQR29J+FGM',
       note: 'Wedding Ceremony — Baraat, Pheras, Haldi, Mehendi & Bhaat Mayra',
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=27.818712,75.031297'
+      mapUrl: 'https://www.google.com/maps/dir/?api=1&destination=27.818712,75.031297&travelmode=driving'
     },
     reception: {
       name: 'Chitrakoot Marriage Garden',
       address: 'Laxmangarh, Sikar (Rajasthan)',
       note: 'Grand Reception (7:30 PM onwards) & Sangeet Sandhya / Tilakotsav',
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Chitrakoot+Marriage+Garden+Laxmangarh+Sikar+Rajasthan'
+      mapUrl: 'https://www.google.com/maps/dir/?api=1&destination=Chitrakoot+Marriage+Garden+Laxmangarh+Sikar+Rajasthan&travelmode=driving'
     }
   };
 
