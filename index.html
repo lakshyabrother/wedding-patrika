@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="both">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Dheeraj &amp; Varsha — Wedding Invitation | धीरज संग वर्षा</title>
+  <meta name="description" content="With love, the Nahariya & Sharma families invite you to celebrate the wedding of Dheeraj & Varsha on 8–10 February 2027 in Laxmangarh, Sikar." />
+  <meta name="theme-color" content="#0b5d4b" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5d4b'/%3E%3Cpath d='M32 10 L39 25 L56 25 L42 36 L47 52 L32 42 L17 52 L22 36 L8 25 L25 25 Z' fill='%23dfc074'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Background marble texture (preloaded) -->
+  <div class="marble-backdrop" aria-hidden="true"></div>
+
+  <!-- Fixed corner/edge jasmine & white rose sprays (rendered via crisp SVG data URIs) -->
+  <div class="floral-frame" aria-hidden="true">
+    <div class="floral-spray floral-tl" data-parallax="-0.08"></div>
+    <div class="floral-spray floral-tr" data-parallax="-0.06"></div>
+    <div class="floral-spray floral-bl" data-parallax="0.06"></div>
+    <div class="floral-spray floral-br" data-parallax="0.08"></div>
+  </div>
+
+  <!-- Hanging brass lanterns swinging on scroll -->
+  <div class="lantern-bar" aria-hidden="true">
+    <div class="hanging-lantern lantern-1" data-swing="1.0"></div>
+    <div class="hanging-lantern lantern-2" data-swing="-0.75"></div>
+    <div class="hanging-lantern lantern-3" data-swing="0.85"></div>
+    <div class="hanging-lantern lantern-4" data-swing="-1.1"></div>
+  </div>
+
+  <!-- Particle canvas for petals & gold dust bursts -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating controls (visible after opening) -->
+  <div class="floating-controls" id="floating-controls">
+    <button class="pill-btn lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+      <span class="lang-dot"></span>
+      <span id="lang-label">EN · हिंदी</span>
+    </button>
+    <button class="audio-btn" id="audio-btn" type="button" aria-label="Toggle music" title="Play / Pause music">
+      <span class="eq-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+    </button>
+  </div>
+
+  <!-- Background audio -->
+  <audio id="bg-music" src="assets/wedding-song.mp3" loop preload="auto"></audio>
+
+  <!-- ================= 1. OPENING: 3D EMERALD LACQUER BOX ================= -->
+  <section class="opening-screen" id="opening-screen" aria-label="Opening Invitation">
+    <div class="opening-florals-back" aria-hidden="true">
+      <div class="blur-bloom bb-1"></div>
+      <div class="blur-bloom bb-2"></div>
+      <div class="blur-bloom bb-3"></div>
+    </div>
+
+    <div class="opening-stage">
+      <div class="opening-shloka">
+        <span class="hi-only">॥ श्री गणेशाय नमः ॥</span>
+        <span class="en-only">Shri Ganeshaya Namah</span>
+      </div>
+
+      <!-- 3D Box wrapper -->
+      <div class="box-perspective" id="box-trigger" role="button" tabindex="0" aria-label="Tap the box to open the wedding invitation">
+        <div class="emerald-box" id="emerald-box">
+          <!-- Warm golden rays pouring out on open -->
+          <div class="box-light-rays" aria-hidden="true"></div>
+
+          <!-- Box base & interior -->
+          <div class="box-base">
+            <div class="box-interior">
+              <div class="interior-velvet">
+                <div class="interior-crest" id="interior-crest"></div>
+                <span class="interior-monogram">D &amp; V</span>
+              </div>
+            </div>
+            <div class="box-front">
+              <div class="gold-border-inset"></div>
+              <div class="brass-clasp"></div>
+            </div>
+            <div class="box-side box-left"></div>
+            <div class="box-side box-right"></div>
+          </div>
+
+          <!-- Carved ivory jaali lid with gold Ganesh ji -->
+          <div class="box-lid" id="box-lid">
+            <div class="lid-front-face">
+              <div class="jaali-frame">
+                <div class="jaali-pattern" id="jaali-pattern"></div>
+                <div class="lid-medallion">
+                  <div class="medallion-star"></div>
+                  <div class="medallion-ganesh" id="lid-ganesh"></div>
+                </div>
+              </div>
+              <div class="lid-corner tl"></div>
+              <div class="lid-corner tr"></div>
+              <div class="lid-corner bl"></div>
+              <div class="lid-corner br"></div>
+            </div>
+            <div class="lid-inner-face">
+              <div class="jaali-glow-back"></div>
+            </div>
+            <div class="lid-thickness"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loader: gold 8-point star drawing itself -->
+      <div class="opening-status" id="opening-status">
+        <div class="loader-wrap" id="loader-wrap">
+          <svg class="star-loader" viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">
+            <path class="star-draw" d="M40 6 L50 28 L74 28 L55 44 L62 68 L40 54 L18 68 L25 44 L6 28 L30 28 Z" />
+            <rect class="star-draw-inner" x="22" y="22" width="36" height="36" transform="rotate(45 40 40)" />
+            <circle class="star-dot" cx="40" cy="40" r="3.5" />
+          </svg>
+          <p class="loader-text">
+            <span class="en-only">Preparing your invitation…</span>
+            <span class="hi-only">आमंत्रण तैयार हो रहा है…</span>
+          </p>
+        </div>
+
+        <div class="tap-cta hidden" id="tap-cta">
+          <span class="cta-ring"></span>
+          <p class="cta-en en-only">Tap the box to open</p>
+          <p class="cta-hi hi-only">खोलने के लिए बॉक्स पर टैप करें</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="opening-florals-front" aria-hidden="true">
+      <div class="blur-bloom bf-1"></div>
+      <div class="blur-bloom bf-2"></div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN CONTINUOUS INVITATION ================= -->
+  <main class="invite-main" id="invite-main" aria-hidden="true">
+
+    <!-- ================= 2. FIRST PAGE / HERO (100dvh, centered) ================= -->
+    <section class="hero-section" id="hero-section">
+      <div class="hero-arch-outer">
+        <!-- Soft blurred slowly zooming photo #1 inside thin gold Mughal arch -->
+        <div class="hero-photo-arch">
+          <img src="assets/card-1.jpg" alt="" class="hero-bg-photo" aria-hidden="true" />
+          <div class="hero-photo-veil"></div>
+        </div>
+        <div class="hero-arch-gold-line"></div>
+
+        <div class="hero-content">
+          <div class="ganesh-star-crest reveal-item">
+            <div class="eight-point-star"></div>
+            <div class="crest-ganesh-slot" id="hero-ganesh"></div>
+          </div>
+
+          <p class="hero-shloka reveal-item">
+            <span class="hi-only">॥ श्री गणेशाय नमः ॥</span>
+          </p>
+
+          <p class="hero-eyebrow reveal-item">
+            <span class="en-only">Together with their families</span>
+            <span class="hi-only">सपरिवार सादर आमंत्रण</span>
+          </p>
+
+          <div class="name-block">
+            <h1 class="couple-name typed-name" id="groom-name" data-text="Dheeraj Nahariya"></h1>
+            <p class="name-hi hi-only reveal-item">आयुष्मान धीरज नाहरिया</p>
+            <p class="parent-line reveal-item">
+              <span class="en-only">Son of Smt. Jyoti Devi &amp; Shri Ravikant ji Nahariya</span>
+              <span class="hi-only">सुपुत्र: श्रीमती ज्योति देवी — साहजी रविकांतजी नाहरिया</span>
+            </p>
+            <p class="origin-line reveal-item">
+              <span class="en-only">Nahariya Haveli, Laxmangarh, Sikar</span>
+              <span class="hi-only">लक्ष्मणगढ़, सीकर (राजस्थान)</span>
+            </p>
+          </div>
+
+          <div class="ampersand-row reveal-item" aria-hidden="true">
+            <span class="amp-line"></span>
+            <span class="amp-symbol">&amp;</span>
+            <span class="amp-line"></span>
+          </div>
+
+          <div class="name-block">
+            <h2 class="couple-name typed-name" id="bride-name" data-text="Varsha Sharma"></h2>
+            <p class="name-hi hi-only reveal-item">आयुष्मती वर्षा शर्मा</p>
+            <p class="parent-line reveal-item">
+              <span class="en-only">Daughter of Smt. Rajkumari &amp; Shri Vinod Kumar Sharma</span>
+              <span class="hi-only">सुपुत्री: श्रीमती राजकुमारी — विनोदकुमार शर्मा (मृदंग्या)</span>
+            </p>
+            <p class="origin-line reveal-item">
+              <span class="en-only">Sikar (Rajasthan)</span>
+              <span class="hi-only">सीकर (राजस्थान)</span>
+            </p>
+          </div>
+
+          <p class="hero-invite-line reveal-item">
+            <span class="en-only">warmly invite you to celebrate their sacred union</span>
+            <span class="hi-only">के परिणय सूत्र बन्धन की मधुर बेला पर आप सादर आमंत्रित हैं</span>
+          </p>
+
+          <a href="#scroll-section" class="scroll-cue" aria-label="Scroll to Save the Date">
+            <span class="scroll-cue-text en-only">Scroll</span>
+            <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+              <path d="M6 10 L14 18 L22 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. SAVE THE DATE — PULL TO REVEAL SCROLL ================= -->
+    <section class="section scroll-section" id="scroll-section">
+      <div class="section-header blur-reveal">
+        <span class="section-kicker en-only">Save the Date</span>
+        <h2 class="section-title">
+          <span class="en-only">Pull to Reveal</span>
+          <span class="hi-only">शुभ तिथि जानने के लिए खींचें</span>
+        </h2>
+        <span class="ornament-divider" aria-hidden="true"></span>
+      </div>
+
+      <div class="scroll-widget" id="scroll-widget">
+        <!-- Top gold finial rod -->
+        <div class="scroll-rod scroll-rod-top">
+          <span class="rod-finial left"></span>
+          <span class="rod-bar"></span>
+          <span class="rod-finial right"></span>
+        </div>
+
+        <!-- Unrolling ivory scroll body -->
+        <div class="scroll-viewport" id="scroll-viewport">
+          <div class="scroll-paper" id="scroll-paper">
+            <div class="scroll-arabesque-border">
+              <div class="scroll-corner sc-tl"></div>
+              <div class="scroll-corner sc-tr"></div>
+              <div class="scroll-corner sc-bl"></div>
+              <div class="scroll-corner sc-br"></div>
+
+              <div class="scroll-ganesh" id="scroll-ganesh"></div>
+              <p class="scroll-sub en-only">We are getting married</p>
+              <p class="scroll-sub hi-only">शुभ विवाह तिथि</p>
+
+              <div class="scroll-date-main">
+                <span class="date-day en-only">Wednesday</span>
+                <span class="date-day hi-only">बुधवार</span>
+                <strong class="date-num">10</strong>
+                <span class="date-month en-only">February 2027</span>
+                <span class="date-month hi-only">फरवरी 2027</span>
+              </div>
+
+              <div class="scroll-meta">
+                <p>
+                  <span class="en-only">Pheras: Dhanu Lagna (Uttararatri)</span>
+                  <span class="hi-only">पाणिग्रहण संस्कार: धनु लग्न (उत्तररात्री)</span>
+                </p>
+                <p>
+                  <span class="en-only">Reception: 7:30 PM onwards</span>
+                  <span class="hi-only">स्वागत समारोह: शाम 7:30 बजे से</span>
+                </p>
+                <p class="scroll-venue">
+                  <span class="en-only">Mahaveer Bhawan, Laxmangarh, Sikar</span>
+                  <span class="hi-only">महावीर भवन, लक्ष्मणगढ़, सीकर</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Moving bottom gold rod + hanging emerald tassel -->
+        <div class="scroll-roller-wrap" id="scroll-roller-wrap">
+          <div class="scroll-rod scroll-rod-bottom">
+            <span class="rod-finial left"></span>
+            <span class="rod-bar"></span>
+            <span class="rod-finial right"></span>
+          </div>
+
+          <button class="tassel-handle" id="tassel-handle" type="button" aria-label="Drag or tap tassel to reveal date">
+            <span class="tassel-cord"></span>
+            <span class="tassel-bead"></span>
+            <span class="tassel-skirting"></span>
+            <span class="pull-hint" id="pull-hint">
+              <span class="hint-finger" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v14M7 13l5 5 5-5" />
+                </svg>
+              </span>
+              <span class="en-only">Pull or tap tassel</span>
+              <span class="hi-only">खींचें या टैप करें</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- One-line live countdown & Add to Calendar -->
+      <div class="countdown-area blur-reveal">
+        <div class="countdown-strip" id="countdown-strip" aria-live="polite">
+          <div class="cd-item"><strong id="cd-days">00</strong><span>days</span></div>
+          <span class="cd-sep">·</span>
+          <div class="cd-item"><strong id="cd-hrs">00</strong><span>hrs</span></div>
+          <span class="cd-sep">·</span>
+          <div class="cd-item"><strong id="cd-min">00</strong><span>min</span></div>
+          <span class="cd-sep">·</span>
+          <div class="cd-item"><strong id="cd-sec">00</strong><span>sec</span></div>
+        </div>
+
+        <button class="gold-btn" id="calendar-btn" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="3" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span class="en-only">Add to calendar</span>
+          <span class="hi-only">कैलेंडर में जोड़ें</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= 4. WEDDING FESTIVITIES: 3D ARCH CAROUSEL ================= -->
+    <section class="section festivities-section" id="festivities-section">
+      <div class="section-header blur-reveal">
+        <span class="section-kicker en-only">8 – 10 February 2027</span>
+        <h2 class="section-title">
+          <span class="en-only">Wedding Festivities</span>
+          <span class="hi-only">मांगलिक कार्यक्रम</span>
+        </h2>
+        <span class="ornament-divider" aria-hidden="true"></span>
+      </div>
+
+      <div class="carousel-3d-shell" id="events-carousel">
+        <div class="carousel-stage" id="events-stage" aria-roledescription="carousel">
+          <!-- Populated by app.js -->
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-arrow" id="events-prev" type="button" aria-label="Previous function">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="carousel-dots" id="events-dots"></div>
+          <button class="carousel-arrow" id="events-next" type="button" aria-label="Next function">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <p class="swipe-hint en-only">Swipe cards to explore every ceremony</p>
+      </div>
+    </section>
+
+    <!-- ================= 5. OUR STORY / KEEPSAKE CARDS: 3D PHOTO ARCH CAROUSEL ================= -->
+    <section class="section story-section" id="story-section">
+      <div class="section-header blur-reveal">
+        <span class="section-kicker en-only">Our Story &amp; Patrika</span>
+        <h2 class="section-title">
+          <span class="en-only">Moments &amp; Keepsakes</span>
+          <span class="hi-only">निमंत्रण पत्रिका</span>
+        </h2>
+        <span class="ornament-divider" aria-hidden="true"></span>
+      </div>
+
+      <div class="carousel-3d-shell" id="story-carousel">
+        <div class="carousel-stage story-stage" id="story-stage">
+          <!-- Populated by app.js -->
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-arrow" id="story-prev" type="button" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="carousel-dots" id="story-dots"></div>
+          <button class="carousel-arrow" id="story-next" type="button" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <p class="swipe-hint en-only">Tap any card to view it full screen</p>
+      </div>
+    </section>
+
+    <!-- ================= 6. GRAND RECEPTION: DEEP EMERALD CARD ================= -->
+    <section class="section reception-section" id="reception-section">
+      <div class="reception-card blur-reveal">
+        <img src="assets/scene-reception.jpg" alt="" class="reception-bg" aria-hidden="true" />
+        <div class="reception-veil" aria-hidden="true"></div>
+        <div class="reception-sparkles" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="blooming-rose rose-tl" aria-hidden="true"></div>
+        <div class="blooming-rose rose-br" aria-hidden="true"></div>
+
+        <div class="reception-inner">
+          <div class="reception-border">
+            <span class="reception-kicker">
+              <span class="en-only">Swagat Samaroh &amp; Swaroochee Bhoj</span>
+              <span class="hi-only">स्वागत समारोह एवं स्वरूचि भोज</span>
+            </span>
+
+            <h2 class="reception-title">
+              <span class="en-only">Grand Reception</span>
+              <span class="hi-only">भव्य स्वागत समारोह</span>
+            </h2>
+
+            <span class="ornament-divider gold-light" aria-hidden="true"></span>
+
+            <p class="reception-date">
+              <span class="en-only">Wednesday, 10 February 2027</span>
+              <span class="hi-only">बुधवार, दि. 10 फरवरी 2027</span>
+            </p>
+            <p class="reception-time">
+              <span class="en-only">7:30 PM onwards</span>
+              <span class="hi-only">शाम 07:30 बजे से आपके आगमन तक</span>
+            </p>
+
+            <div class="reception-venue-box">
+              <p class="reception-venue-name">
+                <span class="en-only">Chitrakoot Marriage Garden</span>
+                <span class="hi-only">चित्रकूट मैरिज गार्डन</span>
+              </p>
+              <p class="reception-venue-city">
+                <span class="en-only">Laxmangarh, Sikar (Rajasthan)</span>
+                <span class="hi-only">लक्ष्मणगढ़, सीकर (राजस्थान)</span>
+              </p>
+            </div>
+
+            <div class="dress-chip light-chip">
+              <span class="swatch" style="background:linear-gradient(135deg,#0b5d4b,#d9b45a)"></span>
+              <span class="en-only">Royal Ethnic &amp; Festive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. LOCATION: ARABESQUE ILLUSTRATED MAP ================= -->
+    <section class="section location-section" id="location-section">
+      <div class="section-header blur-reveal">
+        <span class="section-kicker en-only">Directions</span>
+        <h2 class="section-title">
+          <span class="en-only">Location &amp; Venue</span>
+          <span class="hi-only">विवाह एवं समारोह स्थल</span>
+        </h2>
+        <span class="ornament-divider" aria-hidden="true"></span>
+      </div>
+
+      <!-- Venue switcher -->
+      <div class="venue-tabs blur-reveal" role="tablist">
+        <button class="venue-tab active" data-venue="wedding" type="button" role="tab" aria-selected="true">
+          <span class="en-only">Wedding Venue</span>
+          <span class="hi-only">विवाह स्थल</span>
+        </button>
+        <button class="venue-tab" data-venue="reception" type="button" role="tab" aria-selected="false">
+          <span class="en-only">Reception &amp; Sangeet</span>
+          <span class="hi-only">स्वागत समारोह</span>
+        </button>
+      </div>
+
+      <div class="map-card blur-reveal">
+        <a id="map-link" href="https://www.google.com/maps/search/?api=1&query=Mahaveer+Bhawan+Sarkari+Aspatal+Road+Laxmangarh+Sikar+Rajasthan" target="_blank" rel="noopener" class="map-visual" aria-label="Open venue on Google Maps">
+          <svg viewBox="0 0 360 220" class="arabesque-map-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldRoute" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d9b45a" />
+                <stop offset="100%" stop-color="#0b5d4b" />
+              </linearGradient>
+            </defs>
+            <!-- Subtle geometric Mughal tile grid -->
+            <g opacity="0.14" stroke="#b8892f" stroke-width="0.7" fill="none">
+              <path d="M0 40 Q45 20 90 40 T180 40 T270 40 T360 40" />
+              <path d="M0 110 Q45 90 90 110 T180 110 T270 110 T360 110" />
+              <path d="M0 180 Q45 160 90 180 T180 180 T270 180 T360 180" />
+              <circle cx="90" cy="110" r="24" />
+              <circle cx="270" cy="110" r="24" />
+              <rect x="160" y="90" width="40" height="40" transform="rotate(45 180 110)" />
+            </g>
+            <!-- Road line art -->
+            <g stroke="#d7ccb7" stroke-width="6" fill="none" stroke-linecap="round">
+              <path d="M-10 175 C70 175, 110 140, 175 130 C235 120, 290 135, 370 110" />
+              <path d="M80 -10 C95 60, 115 95, 155 132 C180 155, 195 190, 200 230" />
+              <path d="M235 -10 C225 45, 225 85, 245 125 C260 155, 290 180, 325 230" />
+            </g>
+            <g stroke="#f9f5ee" stroke-width="2" fill="none" stroke-dasharray="6 6">
+              <path d="M-10 175 C70 175, 110 140, 175 130 C235 120, 290 135, 370 110" />
+            </g>
+            <!-- Animated tracing route -->
+            <path class="route-trace" id="route-trace" d="M48 173 C95 168, 128 148, 168 132 C205 117, 224 102, 242 84" fill="none" stroke="url(#goldRoute)" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="48" cy="173" r="5" fill="#0b5d4b" stroke="#faf7f2" stroke-width="2" />
+            <text x="48" y="194" text-anchor="middle" fill="#5c544b" font-size="10" font-family="Lato, sans-serif">Sikar Rd</text>
+            <text x="155" y="158" text-anchor="middle" fill="#5c544b" font-size="9.5" font-family="Lato, sans-serif">Sarkari Aspatal Rd</text>
+
+            <!-- Lantern-shaped destination pin -->
+            <g class="map-lantern-pin" transform="translate(242, 74)">
+              <circle cx="0" cy="0" r="24" fill="#b8892f" opacity="0.16" class="pin-pulse" />
+              <path d="M0 -30 L3 -24 L-3 -24 Z" fill="#b8892f" />
+              <path d="M-10 -20 Q0 -26 10 -20 L12 -4 Q0 4 -12 -4 Z" fill="#0b5d4b" stroke="#d9b45a" stroke-width="1.6" />
+              <path d="M-4 -18 Q0 -21 4 -18 L5 -6 Q0 -2 -5 -6 Z" fill="#ffe7a3" opacity="0.92" />
+              <path d="M-4 0 L4 0 L0 10 Z" fill="#b8892f" />
+            </g>
+          </svg>
+          <span class="map-tap-badge">
+            <span class="en-only">Tap to open Maps</span>
+          </span>
+        </a>
+
+        <div class="venue-details">
+          <h3 id="venue-name">Mahaveer Bhawan</h3>
+          <p id="venue-address">Sarkari Aspatal Road, Laxmangarh, Sikar (Rajasthan)</p>
+          <p class="venue-note" id="venue-note">Wedding Ceremony (Baraat, Pheras, Haldi, Mehendi &amp; Bhaat Mayra)</p>
+
+          <div class="venue-actions">
+            <a id="directions-btn" class="emerald-btn" href="https://www.google.com/maps/search/?api=1&query=Mahaveer+Bhawan+Sarkari+Aspatal+Road+Laxmangarh+Sikar+Rajasthan" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span class="en-only">Get directions</span>
+              <span class="hi-only">दिशा-निर्देश</span>
+            </a>
+            <button id="copy-address-btn" class="outline-btn" type="button">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              <span class="en-only">Copy address</span>
+              <span class="hi-only">पता कॉपी करें</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. CLOSING ================= -->
+    <section class="section closing-section" id="closing-section">
+      <div class="closing-lanterns" aria-hidden="true">
+        <div class="glow-lantern gl-left"></div>
+        <div class="glow-lantern gl-right"></div>
+      </div>
+
+      <div class="closing-content blur-reveal">
+        <div class="ganesh-star-crest closing-crest">
+          <div class="eight-point-star"></div>
+          <div class="crest-ganesh-slot" id="closing-ganesh"></div>
+        </div>
+
+        <h2 class="closing-heading">
+          <span class="en-only">We can't wait to celebrate with you</span>
+          <span class="hi-only">आपके स्नेहिल आगमन की प्रतीक्षा में</span>
+        </h2>
+
+        <p class="closing-families">
+          <span class="en-only">With love, the <strong>Nahariya</strong> &amp; <strong>Sharma (Mridangya)</strong> families</span>
+          <span class="hi-only">सस्नेह, <strong>नाहरिया</strong> एवं <strong>शर्मा (मृदंग्या)</strong> परिवार</span>
+        </p>
+
+        <blockquote class="bal-manuhar">
+          <p class="hi-only">“हमने ये तारीख चिरागों से सजा रखी है, मीठी-मीठी खुशबू फैला रखी है।<br />ना जाने आप किस गली से आयेंगे, हमने तो हर गली फूलों से सजा रखी है।”</p>
+          <p class="en-only">“We have adorned this date with glowing lamps and gentle fragrance, awaiting your gracious presence.”</p>
+          <cite>— Piyush &amp; Vanshi (पीयूष, वंशी)</cite>
+        </blockquote>
+
+        <div class="closing-contact">
+          <span>Sikar · Laxmangarh (Rajasthan)</span>
+          <span>📞 9922337401 · 8975492670</span>
+        </div>
+
+        <button class="replay-btn" id="replay-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="en-only">Replay invitation</span>
+          <span class="hi-only">पुनः देखें</span>
+        </button>
+
+        <p class="closing-mark">Dheeraj &amp; Varsha · 10 · 02 · 2027</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox for full-screen card photo inspection -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <!-- Toast confirmation -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
