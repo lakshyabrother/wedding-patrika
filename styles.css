@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dheeraj & Varsha — Luxury Mughal-Rajasthani Wedding Invitation
+   Varsha & Dheeraj — Luxury Mughal-Rajasthani Wedding Invitation
    Palette: White Marble / Ivory (#faf7f2) · Emerald (#0b5d4b)
             Antique Gold (#b8892f) · Dusty Rose (#d8a7a0)
    Performance: GPU-only transform & opacity animations, static floral SVGs,
@@ -1119,7 +1119,12 @@ html[data-lang="hi"] .en-only { display: none !important; }
   flex-direction: column;
   align-items: center;
   user-select: none;
-  touch-action: pan-x;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
 }
 
 .scroll-rod {
@@ -1276,6 +1281,9 @@ html[data-lang="hi"] .en-only { display: none !important; }
   align-items: center;
   position: relative;
   z-index: 5;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .tassel-handle {
@@ -1285,8 +1293,11 @@ html[data-lang="hi"] .en-only { display: none !important; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0 24px 8px;
+  justify-content: flex-start;
+  min-width: 180px;
+  padding: 2px 48px 18px;
   touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .tassel-handle:active {
@@ -1341,7 +1352,11 @@ html[data-lang="hi"] .en-only { display: none !important; }
 
 .scroll-widget.unrolled .pull-hint {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+  height: 0;
+  margin-top: 0;
+  overflow: hidden;
 }
 
 .hint-finger {
@@ -1361,6 +1376,8 @@ html[data-lang="hi"] .en-only { display: none !important; }
   flex-direction: column;
   align-items: center;
   gap: 16px;
+  position: relative;
+  z-index: 6;
 }
 
 .countdown-strip {

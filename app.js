@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dheeraj & Varsha — Interactive Mughal-Rajasthani Wedding Invitation
+   Varsha & Dheeraj — Interactive Mughal-Rajasthani Wedding Invitation
    ========================================================================== */
 
 (() => {
@@ -465,8 +465,8 @@
       setTimeout(() => el.classList.add('shown'), 120 + i * 110);
     });
 
-    typeInto(groomEl, 260);
-    typeInto(brideEl, 980);
+    typeInto(brideEl, 260);
+    typeInto(groomEl, 980);
   }
 
   function openInvitation() {
@@ -534,10 +534,12 @@
   // ---------------- 7. SAVE THE DATE — PULL TO REVEAL SCROLL ----------------
   const scrollWidget = document.getElementById('scroll-widget');
   const scrollViewport = document.getElementById('scroll-viewport');
+  const scrollRollerWrap = document.getElementById('scroll-roller-wrap');
   const tasselHandle = document.getElementById('tassel-handle');
   let scrollUnrolled = false;
   let dragging = false;
   let dragStartY = 0;
+  let ignoreNextWidgetClick = false;
 
   function revealScroll(unroll = true) {
     scrollUnrolled = unroll;
@@ -553,34 +555,80 @@
     }
   }
 
-  tasselHandle.addEventListener('pointerdown', e => {
+  function startScrollDrag(e) {
     dragging = true;
     dragStartY = e.clientY;
     scrollWidget.classList.add('dragging');
-    tasselHandle.setPointerCapture(e.pointerId);
-  });
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch (_) {
+      // Some mobile browsers throw if pointer capture is unavailable
+    }
+  }
 
-  tasselHandle.addEventListener('pointermove', e => {
+  function moveScrollDrag(e) {
     if (!dragging) return;
     const dy = Math.max(0, e.clientY - dragStartY);
     if (!scrollUnrolled) {
       scrollViewport.style.maxHeight = `${Math.min(520, 54 + dy * 1.65)}px`;
     }
-  });
+  }
 
-  tasselHandle.addEventListener('pointerup', e => {
+  function endScrollDrag(e) {
     if (!dragging) return;
     const dy = e.clientY - dragStartY;
     dragging = false;
     scrollWidget.classList.remove('dragging');
+    try {
+      if (e.currentTarget.hasPointerCapture && e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch (_) {
+      // Ignore release errors
+    }
+    ignoreNextWidgetClick = true;
+    setTimeout(() => { ignoreNextWidgetClick = false; }, 350);
     if (dy > 48) {
       revealScroll(true);
-    } else if (Math.abs(dy) < 12) {
+    } else if (Math.abs(dy) < 16) {
       // Simple tap toggles open/close
       revealScroll(!scrollUnrolled);
     } else if (!scrollUnrolled) {
       scrollViewport.style.maxHeight = '';
     }
+  }
+
+  function cancelScrollDrag() {
+    if (!dragging) return;
+    dragging = false;
+    scrollWidget.classList.remove('dragging');
+    if (!scrollUnrolled) {
+      scrollViewport.style.maxHeight = '';
+    }
+  }
+
+  // Allow dragging or tapping anywhere on the bottom rod & tassel area
+  [scrollRollerWrap, tasselHandle].forEach(el => {
+    el.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      startScrollDrag(e);
+    });
+    el.addEventListener('pointermove', moveScrollDrag);
+    el.addEventListener('pointerup', endScrollDrag);
+    el.addEventListener('pointercancel', cancelScrollDrag);
+  });
+
+  // Fallback click on the scroll widget itself so tapping anywhere on the card/under it toggles it
+  scrollWidget.addEventListener('click', e => {
+    if (ignoreNextWidgetClick) return;
+    if (e.target.closest('button, a')) return;
+    revealScroll(!scrollUnrolled);
+  });
+
+  tasselHandle.addEventListener('click', e => {
+    if (ignoreNextWidgetClick) return;
+    e.stopPropagation();
+    revealScroll(!scrollUnrolled);
   });
 
   // Live countdown timer
@@ -607,13 +655,13 @@
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Dheeraj and Varsha Wedding//EN',
+      'PRODID:-//Varsha and Dheeraj Wedding//EN',
       'BEGIN:VEVENT',
-      'UID:dheeraj-varsha-2027@wedding',
+      'UID:varsha-dheeraj-2027@wedding',
       'DTSTAMP:20261220T093000Z',
       'DTSTART:20270210T140000Z',
       'DTEND:20270210T220000Z',
-      'SUMMARY:Dheeraj & Varsha Wedding Ceremony & Reception',
+      'SUMMARY:Varsha & Dheeraj Wedding Ceremony & Reception',
       'LOCATION:MAHAVIR BHAWAN, Ward no, R29J+FGM, 20, Government Hospital Rd, Laxmangarh, Rajasthan 332311',
       'GEO:27.818712;75.031297',
       'DESCRIPTION:Reception from 7:30 PM at Chitrakoot Marriage Garden, Laxmangarh. Pheras at Dhanu Lagna (Uttararatri) at MAHAVIR BHAWAN.',
@@ -624,7 +672,7 @@
     const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'Dheeraj_and_Varsha_Wedding.ics';
+    a.download = 'Varsha_and_Dheeraj_Wedding.ics';
     a.click();
     URL.revokeObjectURL(a.href);
     showToast('Calendar invite downloaded!');
