@@ -97,9 +97,10 @@
     },
     reception: {
       name: 'Chitrakoot Marriage Garden',
-      address: 'Laxmangarh, Sikar (Rajasthan)',
+      address: 'R29M+MQF Chitrakoot Bhavan\nLaxmangarh, Rajasthan 332311',
+      fullAddress: 'R29M+MQF Chitrakoot Bhavan, Laxmangarh, Rajasthan 332311',
       note: 'Grand Reception (7:30 PM onwards) & Sangeet Sandhya / Tilakotsav',
-      mapUrl: 'https://www.google.com/maps/dir/?api=1&destination=Chitrakoot+Marriage+Garden+Laxmangarh+Sikar+Rajasthan&travelmode=driving'
+      mapUrl: 'https://maps.app.goo.gl/5qoAuVaBdLeztTwL6?g_st=iw'
     }
   };
 
@@ -417,6 +418,9 @@
       'assets/marble-bg.jpg',
       'assets/card-1.jpg',
       'assets/card-2.jpg',
+      'assets/couple-1.jpg',
+      'assets/couple-2.jpg',
+      'assets/couple-3.jpg',
       'assets/scene-haldi.jpg',
       'assets/scene-mehendi.jpg',
       'assets/scene-sangeet.jpg',
@@ -828,6 +832,28 @@
       lightbox.classList.remove('open');
       lightbox.setAttribute('aria-hidden', 'true');
     }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+  });
+
+  // Wire Couple Portrait Gallery frames to the fullscreen lightbox
+  document.querySelectorAll('.couple-frame[data-lightbox-src]').forEach(frame => {
+    const triggerLightbox = () => {
+      const src = frame.getAttribute('data-lightbox-src');
+      const caption = frame.getAttribute('data-lightbox-caption') || '';
+      if (src) openLightbox(src, caption);
+    };
+    frame.addEventListener('click', triggerLightbox);
+    frame.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerLightbox();
+      }
+    });
   });
 
   const storyCarousel = create3DCarousel({
