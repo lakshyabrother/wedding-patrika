@@ -71,19 +71,6 @@
     }
   ];
 
-  const STORY_PHOTOS = [
-    {
-      src: 'assets/card-1.jpg',
-      title: 'The Sacred Invitation',
-      caption: 'शुभ लग्न पत्रिका · Varsha & Dheeraj'
-    },
-    {
-      src: 'assets/card-2.jpg',
-      title: 'Auspicious Ceremonies',
-      caption: 'मांगलिक कार्यक्रम · 8–10 February 2027'
-    }
-  ];
-
   const VENUES = {
     wedding: {
       name: 'MAHAVIR BHAWAN',
@@ -416,8 +403,6 @@
   function preloadAssets() {
     const imageUrls = [
       'assets/marble-bg.jpg',
-      'assets/card-1.jpg',
-      'assets/card-2.jpg',
       'assets/couple-1.jpg',
       'assets/couple-2.jpg',
       'assets/couple-3.jpg',
@@ -856,26 +841,6 @@
     });
   });
 
-  const storyCarousel = create3DCarousel({
-    stageId: 'story-stage',
-    dotsId: 'story-dots',
-    prevId: 'story-prev',
-    nextId: 'story-next',
-    items: STORY_PHOTOS,
-    renderCard: p => `
-      <div class="story-photo-wrap">
-        <img src="${p.src}" alt="${p.title}" loading="lazy" />
-      </div>
-      <div class="story-caption">
-        <strong>${p.title}</strong>
-        <span>${p.caption}</span>
-      </div>
-    `,
-    onCardClick: p => openLightbox(p.src, `${p.title} — ${p.caption}`)
-  });
-  // Make story cards use dedicated story class
-  document.querySelectorAll('#story-stage .arch-card').forEach(el => el.classList.add('story-card'));
-
   // ---------------- 9. VENUE SWITCHER & COPY ADDRESS ----------------
   let activeVenueKey = 'wedding';
   const venueTabs = document.querySelectorAll('.venue-tab');
@@ -996,7 +961,6 @@
     openInvitation,
     revealScroll,
     eventsCarousel,
-    storyCarousel,
     setLang: mode => {
       document.documentElement.setAttribute('data-lang', mode);
       langLabel.textContent = langNames[mode] || 'EN · हिंदी';
